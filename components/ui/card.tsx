@@ -1,29 +1,36 @@
 "use client";
 
 import * as React from "react";
+import { motion, useReducedMotion } from "framer-motion";
 
 import BorderGlow from "@/components/ui/border-glow";
 import { cn } from "@/lib/utils";
 
 function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <BorderGlow
-      edgeSensitivity={0}
-      glowColor="40 80 80"
-      backgroundColor="var(--card)"
-      borderRadius={35}
-      glowRadius={10}
-      glowIntensity={1.2}
-      coneSpread={25}
-      animated
-      colors={["#ff0000ff", "#ff0000ff", "#ff0000ff"]}
-      data-slot="card"
-      className={cn(
-        "rounded-lg bg-card text-card-foreground",
-        className,
-      )}
-      {...props}
-    />
+    <motion.div
+      whileHover={shouldReduceMotion ? undefined : { y: -6, scale: 1.02 }}
+      whileTap={shouldReduceMotion ? undefined : { scale: 0.99 }}
+      transition={shouldReduceMotion ? undefined : { type: "spring", stiffness: 260, damping: 22 }}
+      className="will-change-transform"
+    >
+      <BorderGlow
+        edgeSensitivity={0}
+        glowColor="40 80 80"
+        backgroundColor="var(--card)"
+        borderRadius={35}
+        glowRadius={10}
+        glowIntensity={1.2}
+        coneSpread={25}
+        animated
+        colors={["#ff0000ff", "#ff0000ff", "#ff0000ff"]}
+        data-slot="card"
+        className={cn("rounded-lg bg-card text-card-foreground", className)}
+        {...props}
+      />
+    </motion.div>
   );
 }
 

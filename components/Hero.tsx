@@ -1,10 +1,21 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { LumaSpin } from "@/components/ui/luma-spin";
 import { gsap } from "gsap";
+import dynamic from "next/dynamic";
 import { useEffect, useRef } from "react";
 
 const WORDS = ["Innovators", "Builders", "Creators", "Founders"] as const;
+
+const Spline = dynamic(() => import("@splinetool/react-spline").then((m) => m.default), {
+  ssr: false,
+  loading: () => (
+    <div className="flex h-full w-full items-center justify-center">
+      <LumaSpin />
+    </div>
+  ),
+});
 
 export function Hero() {
   const rootRef = useRef<HTMLElement | null>(null);
@@ -12,36 +23,47 @@ export function Hero() {
   const wordNextRef = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
+    let introSeen = false;
+    try {
+      introSeen = sessionStorage.getItem("eidc:introSeenSession") === "1";
+    } catch {}
+
+    let wordTl: gsap.core.Timeline | undefined;
+    let floatTween: gsap.core.Tween | undefined;
+
     const ctx = gsap.context(() => {
-      gsap.from(".hero-title", {
-        y: 80,
-        opacity: 0,
-        duration: 1.2,
-        ease: "power3.out",
-      });
+      if (introSeen) {
+        gsap.from(".hero-title", {
+          y: 80,
+          opacity: 0,
+          duration: 1.2,
+          ease: "power3.out",
+        });
 
-      gsap.from(".hero-subtitle", {
-        y: 40,
-        opacity: 0,
-        duration: 1,
-        delay: 0.5,
-        ease: "power2.out",
-      });
+        gsap.from(".hero-subtitle", {
+          y: 40,
+          opacity: 0,
+          duration: 1,
+          delay: 0.5,
+          ease: "power2.out",
+        });
 
-      gsap.from(".hero-buttons", {
-        opacity: 0,
-        scale: 0.8,
-        duration: 0.6,
-        delay: 0.9,
-        ease: "back.out(1.7)",
-      });
+        gsap.from(".hero-buttons", {
+          opacity: 0,
+          scale: 0.8,
+          duration: 0.6,
+          delay: 0.9,
+          ease: "back.out(1.7)",
+        });
+      }
 
-      gsap.to(".hero-content", {
+      floatTween = gsap.to(".hero-content", {
         y: -10,
         repeat: -1,
         yoyo: true,
         duration: 4,
         ease: "sine.inOut",
+        paused: !introSeen,
       });
 
       const currentEl = wordCurrentRef.current;
@@ -56,8 +78,8 @@ export function Hero() {
       gsap.set(currentEl, { yPercent: 0, opacity: 1 });
       gsap.set(nextEl, { yPercent: 110, opacity: 0 });
 
-      const tl = gsap.timeline({ repeat: -1, delay: 1.4, repeatDelay: 0.4 });
-      tl.to({}, { duration: 3.2 })
+      wordTl = gsap.timeline({ repeat: -1, delay: 1.4, repeatDelay: 0.4, paused: !introSeen });
+      wordTl.to({}, { duration: 3.2 })
         .to(
           currentEl,
           {
@@ -87,7 +109,21 @@ export function Hero() {
         });
     }, rootRef);
 
-    return () => ctx.revert();
+    const startAfterIntro = () => {
+      wordTl?.play(0);
+      floatTween?.play(0);
+    };
+
+    if (!introSeen) {
+      window.addEventListener("eidc:introEnd", startAfterIntro);
+    }
+
+    return () => {
+      if (!introSeen) {
+        window.removeEventListener("eidc:introEnd", startAfterIntro);
+      }
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -128,12 +164,27 @@ export function Hero() {
             </span>
           </h1>
 
-          <p className="hero-subtitle mt-6 max-w-2xl text-lg text-gray-300 md:text-xl">
+          <p className="hero-subtitle mt-6 max-w-2xl text-base text-gray-300 md:text-lg">
             We empower student entrepreneurs with mentorship and real-world exposure
             to build sustainable startups and drive impactful innovation.
           </p>
 
-          <div className="hero-buttons mt-10 flex justify-center gap-4">
+          <div className="mt-6 w-full max-w-3xl">
+            <div className="mx-auto w-full max-w-xl">
+              <div className="relative h-[clamp(210px,28vh,340px)] w-full overflow-hidden rounded-2xl border border-border bg-black/20">
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="scale-[1] translate-y-[40px]">
+                    <Spline
+                      scene="https://prod.spline.design/PyzDhpQ9E5f1E3MT/scene.splinecode"
+                      className="w-[900px] h-[900px]"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="hero-buttons mt-8 flex justify-center gap-4">
             <Button
               className="bg-red-500 transition hover:scale-105 hover:bg-red-600"
               asChild
@@ -148,10 +199,6 @@ export function Hero() {
               <a href="#events">Know More</a>
             </Button>
           </div>
-        </div>
-
-        <div className="pointer-events-none absolute inset-x-0 bottom-8 flex justify-center">
-          <div className="text-sm text-gray-400">↓ Scroll</div>
         </div>
       </div>
     </section>

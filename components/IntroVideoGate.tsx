@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { gsap } from "gsap";
+import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { LumaSpin } from "@/components/ui/luma-spin";
 
 const INTRO_SEEN_KEY = "eidc:introSeenSession";
 
@@ -13,35 +15,95 @@ export function IntroVideoGate({
   children,
   src = "/videos/EDC intro.mp4",
 }: IntroVideoGateProps) {
-  const [done, setDone] = useState(false);
+  const [phase, setPhase] = useState<"boot" | "idle" | "playing" | "exiting">("boot");
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const overlayRef = useRef<HTMLDivElement | null>(null);
+  const contentRef = useRef<HTMLDivElement | null>(null);
+  const loaderRef = useRef<HTMLDivElement | null>(null);
+  const isEndingRef = useRef(false);
+  const prevOverflowRef = useRef("");
   const srcResolved = useMemo(() => (src.includes("%") ? src : encodeURI(src)), [src]);
 
-  useEffect(() => {
-    if (done) return;
+  const end = () => {
+    if (isEndingRef.current) return;
+    isEndingRef.current = true;
 
     try {
-      if (sessionStorage.getItem(INTRO_SEEN_KEY) === "1") {
-        const id = window.setTimeout(() => setDone(true), 0);
-        return () => window.clearTimeout(id);
-      }
+      sessionStorage.setItem(INTRO_SEEN_KEY, "1");
     } catch {}
 
-    const prevOverflow = document.body.style.overflow;
+    setPhase("exiting");
+
+    const overlay = overlayRef.current;
+    const video = videoRef.current;
+    const loader = loaderRef.current;
+    const prevOverflow = prevOverflowRef.current;
+
+    if (!overlay) {
+      document.body.style.overflow = prevOverflow;
+      setPhase("idle");
+      return;
+    }
+
+    gsap.killTweensOf([overlay, video, loader]);
+    gsap.killTweensOf(".hero-content");
+
+    const tl = gsap.timeline({
+      onComplete: () => {
+        document.body.style.overflow = prevOverflow;
+        setPhase("idle");
+        window.dispatchEvent(new Event("eidc:introEnd"));
+      },
+    });
+
+    if (video) {
+      tl.to(
+        video,
+        { scale: 1.05, duration: 1, ease: "power2.out", transformOrigin: "center center" },
+        0,
+      );
+    }
+
+    tl
+      .to(overlay, { autoAlpha: 0, duration: 1, ease: "power2.out" }, 0)
+      .fromTo(
+        ".hero-content",
+        { autoAlpha: 0, y: 40 },
+        { autoAlpha: 1, y: 0, duration: 1, ease: "power3.out" },
+        0.2,
+      );
+  };
+
+  useLayoutEffect(() => {
+    queueMicrotask(() => {
+      let seen = false;
+      try {
+        seen = sessionStorage.getItem(INTRO_SEEN_KEY) === "1";
+      } catch {}
+      setPhase(seen ? "idle" : "playing");
+    });
+  }, []);
+
+  useLayoutEffect(() => {
+    if (phase !== "playing") return;
+
+    isEndingRef.current = false;
+    prevOverflowRef.current = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     const video = videoRef.current;
+    const overlay = overlayRef.current;
+    const loader = loaderRef.current;
+
+    if (overlay) gsap.set(overlay, { autoAlpha: 1 });
+    if (video) gsap.set(video, { scale: 1, transformOrigin: "center center", willChange: "transform" });
+    gsap.set(".hero-content", { autoAlpha: 0, y: 40, willChange: "transform,opacity" });
+    if (loader) gsap.set(loader, { autoAlpha: 1 });
+
     let timeoutId: number | undefined;
     const clear = () => {
       if (timeoutId !== undefined) window.clearTimeout(timeoutId);
       timeoutId = undefined;
-    };
-
-    const end = () => {
-      try {
-        sessionStorage.setItem(INTRO_SEEN_KEY, "1");
-      } catch {}
-      setDone(true);
     };
 
     const armFallback = (ms: number) => {
@@ -55,12 +117,17 @@ export function IntroVideoGate({
     };
 
     const onError = () => armFallback(800);
+    const onCanPlay = () => {
+      if (!loader) return;
+      gsap.to(loader, { autoAlpha: 0, duration: 0.35, ease: "power2.out" });
+    };
 
     if (video) {
       video.currentTime = 0;
       video.load();
       void video.play().catch(() => {});
       video.addEventListener("loadedmetadata", onLoadedMetadata);
+      video.addEventListener("canplay", onCanPlay);
       video.addEventListener("error", onError);
       armFallback(6500);
     } else {
@@ -70,34 +137,35 @@ export function IntroVideoGate({
     return () => {
       clear();
       video?.removeEventListener("loadedmetadata", onLoadedMetadata);
+      video?.removeEventListener("canplay", onCanPlay);
       video?.removeEventListener("error", onError);
-      document.body.style.overflow = prevOverflow;
+      if (!isEndingRef.current) document.body.style.overflow = prevOverflowRef.current;
     };
-  }, [done, srcResolved]);
+  }, [phase, srcResolved]);
 
   return (
     <>
-      {!done && (
-        <div className="fixed inset-0 z-[9999] bg-black">
-          <video
-            ref={videoRef}
-            className="h-full w-full object-cover"
-            autoPlay
-            muted
-            playsInline
-            preload="auto"
-            onEnded={() => {
-              try {
-                sessionStorage.setItem(INTRO_SEEN_KEY, "1");
-              } catch {}
-              setDone(true);
-            }}
-          >
-            <source src={srcResolved} type="video/mp4" />
-          </video>
+      {phase !== "idle" && (
+        <div ref={overlayRef} className="intro-overlay fixed inset-0 z-[9999] bg-black">
+          <div ref={loaderRef} className="absolute inset-0 z-10 flex items-center justify-center">
+            <LumaSpin />
+          </div>
+          {(phase === "playing" || phase === "exiting") && (
+            <video
+              ref={videoRef}
+              className="intro-video h-full w-full object-cover"
+              autoPlay
+              muted
+              playsInline
+              preload="auto"
+              onEnded={end}
+            >
+              <source src={srcResolved} type="video/mp4" />
+            </video>
+          )}
         </div>
       )}
-      {children}
+      <div ref={contentRef}>{children}</div>
     </>
   );
 }

@@ -33,9 +33,11 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${spaceGrotesk.variable} ${orbitron.variable} ${oxanium.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <body
         className={`${spaceGrotesk.className} min-h-full flex flex-col bg-background text-foreground`}
+        suppressHydrationWarning
       >
         <IntroVideoGate>{children}</IntroVideoGate>
       </body>

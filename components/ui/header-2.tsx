@@ -60,12 +60,6 @@ export function Header() {
               {link.label}
             </a>
           ))}
-          <Button variant="outline" size="sm" asChild>
-            <a href="#contact">Contact</a>
-          </Button>
-          <Button size="sm" asChild>
-            <a href="#about">Get Started</a>
-          </Button>
         </div>
 
         <Button
@@ -102,16 +96,6 @@ export function Header() {
             ))}
           </div>
           <div className="flex flex-col gap-2">
-            <Button variant="outline" className="w-full" asChild>
-              <a href="#contact" onClick={() => setOpen(false)}>
-                Contact
-              </a>
-            </Button>
-            <Button className="w-full" asChild>
-              <a href="#about" onClick={() => setOpen(false)}>
-                Get Started
-              </a>
-            </Button>
           </div>
         </div>
       </div>

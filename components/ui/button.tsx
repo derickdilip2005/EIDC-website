@@ -1,5 +1,4 @@
 import * as React from "react";
-import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
@@ -36,15 +35,85 @@ export interface ButtonProps
   asChild?: boolean;
 }
 
-const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
-    const Comp = asChild ? Slot : "button";
-    return (
-      <Comp
-        className={cn(buttonVariants({ variant, size, className }))}
-        ref={ref}
-        {...props}
+function ButtonArrowIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      {...props}
+    >
+      <path
+        d="M5 12h12"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
       />
+      <path
+        d="M13 6l6 6-6 6"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function AnimatedButtonContent({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <>
+      <span className="pointer-events-none absolute left-4 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-foreground/15 transition-transform duration-300 group-hover:scale-[80]" />
+      <span className="relative z-[1] inline-flex items-center justify-center gap-2">
+        <span className="inline-flex items-center justify-center gap-2 transition-all duration-300 group-hover:translate-x-12 group-hover:opacity-0">
+          {children}
+        </span>
+      </span>
+      <span className="pointer-events-none absolute inset-0 z-[1] flex translate-x-12 items-center justify-center gap-2 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" aria-hidden="true">
+        <span className="inline-flex items-center justify-center gap-2">{children}</span>
+        <ButtonArrowIcon className="h-4 w-4" />
+      </span>
+    </>
+  );
+}
+
+const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
+  ({ className, variant, size, asChild = false, children, ...props }, ref) => {
+    const shouldAnimate = variant !== "link" && size !== "icon";
+    const mergedClassName = cn(
+      buttonVariants({ variant, size, className }),
+      shouldAnimate && "group relative overflow-hidden",
+    );
+
+    if (asChild && React.isValidElement(children)) {
+      const childProps = children.props as Record<string, unknown> & {
+        className?: string;
+        children?: React.ReactNode;
+      };
+
+      return React.cloneElement(
+        children as React.ReactElement<Record<string, unknown>>,
+        {
+          ...props,
+          className: cn(mergedClassName, childProps.className),
+          children: shouldAnimate ? (
+            <AnimatedButtonContent>{childProps.children}</AnimatedButtonContent>
+          ) : (
+            childProps.children
+          ),
+        },
+      );
+    }
+
+    return (
+      <button className={mergedClassName} ref={ref} {...props}>
+        {shouldAnimate ? <AnimatedButtonContent>{children}</AnimatedButtonContent> : children}
+      </button>
     );
   },
 );
