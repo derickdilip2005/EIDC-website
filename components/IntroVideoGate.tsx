@@ -13,18 +13,19 @@ export function IntroVideoGate({
   children,
   src = "/videos/EDC intro.mp4",
 }: IntroVideoGateProps) {
-  const [done, setDone] = useState<boolean>(() => {
-    try {
-      return typeof window !== "undefined" && sessionStorage.getItem(INTRO_SEEN_KEY) === "1";
-    } catch {
-      return false;
-    }
-  });
+  const [done, setDone] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const srcResolved = useMemo(() => (src.includes("%") ? src : encodeURI(src)), [src]);
 
   useEffect(() => {
     if (done) return;
+
+    try {
+      if (sessionStorage.getItem(INTRO_SEEN_KEY) === "1") {
+        const id = window.setTimeout(() => setDone(true), 0);
+        return () => window.clearTimeout(id);
+      }
+    } catch {}
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
