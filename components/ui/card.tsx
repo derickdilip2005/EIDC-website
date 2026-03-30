@@ -14,7 +14,7 @@ function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
       whileHover={shouldReduceMotion ? undefined : { y: -6, scale: 1.02 }}
       whileTap={shouldReduceMotion ? undefined : { scale: 0.99 }}
       transition={shouldReduceMotion ? undefined : { type: "spring", stiffness: 260, damping: 22 }}
-      className="will-change-transform"
+      className={cn("will-change-transform", className)}
     >
       <BorderGlow
         edgeSensitivity={0}

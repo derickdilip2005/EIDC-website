@@ -1,9 +1,19 @@
+ "use client";
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ImageSwiper } from "@/components/ui/image-swiper";
 
 const centres = [
   {
     title: "Startup Incubation Centre",
+    icon: "incubation",
+    imageUrl: "/pics/Startup%20Incubation%20Centre.png",
+    imageOpacity: 1,
+    imageFit: "cover",
+    imagePosition: "center",
+    description:
+      "Our state-of-the-art incubation center provides a comprehensive ecosystem for startups to thrive. From ideation to scaling, we offer mentorship, resources, and infrastructure to help entrepreneurs build sustainable and impactful ventures.",
     features: [
       "24/7 Access",
       "High-speed Internet",
@@ -13,10 +23,24 @@ const centres = [
   },
   {
     title: "Innovation Lab",
+    icon: "innovation",
+    imageUrl: "/pics/Innovation%20Lab.png",
+    imageOpacity: 1,
+    imageFit: "cover",
+    imagePosition: "center",
+    description:
+      "A specialized space equipped with cutting-edge technology for rapid prototyping, AI/ML research, and emerging technology exploration. Our Innovation Lab provides students with access to the latest tools and technologies to bring their ideas to life.",
     features: ["AI/ML Workstations", "3D Printers", "IoT Development Kits", "VR/AR Equipment"],
   },
   {
     title: "Design Thinking Space",
+    icon: "design",
+    imageUrl: "/pics/design%20thinking%20space.jpg",
+    imageOpacity: 0.7,
+    imageFit: "cover",
+    imagePosition: "center",
+    description:
+      "A collaborative environment designed to foster creative problem-solving and human-centered design approaches. This space encourages ideation, brainstorming, and the development of innovative solutions to real-world challenges.",
     features: [
       "Flexible Workspaces",
       "Digital Whiteboards",
@@ -26,9 +50,127 @@ const centres = [
   },
   {
     title: "Maker Space",
+    icon: "maker",
+    imageUrl: "/pics/maker%20space.jpg",
+    imageOpacity: 0.7,
+    imageFit: "cover",
+    imagePosition: "center",
+    description:
+      "A hands-on workshop where entrepreneurs can build, test, and refine their product prototypes. Equipped with professional-grade tools and machinery for woodworking, electronics, and mechanical engineering projects.",
     features: ["Workshop Tools", "Electronics Lab", "CNC Machines", "Safety Equipment"],
   },
 ] as const;
+
+function CentreIcon({ name }: { name: (typeof centres)[number]["icon"] }) {
+  const common = "h-5 w-5 text-primary";
+  if (name === "incubation") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" className={common} fill="none">
+        <path
+          d="M7 14c.5 3.5 3.3 6 5 6s4.5-2.5 5-6c.3-2.4-.6-4.4-2-6l-1-4H10L9 8c-1.4 1.6-2.3 3.6-2 6Z"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M12 20c-2.7 0-4.7-1.5-5.7-3.7"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+        <path
+          d="M12 14c0-1.3 1-2.2 2.2-2.6-.2 1.2-1 2.2-2.2 2.6Z"
+          fill="currentColor"
+          opacity="0.85"
+        />
+      </svg>
+    );
+  }
+
+  if (name === "innovation") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" className={common} fill="none">
+        <path
+          d="M9 9a3 3 0 0 1 6 0c0 1.2-.7 2.1-1.5 2.8-.7.6-1.5 1.2-1.5 2.2v.5h-2v-.5c0-1-.8-1.6-1.5-2.2C9.7 11.1 9 10.2 9 9Z"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M10 19h4"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+        <path
+          d="M8 22h8"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          opacity="0.8"
+        />
+        <path
+          d="M12 2v2M4.6 5.6l1.4 1.4M19.4 5.6 18 7M2 12h2M20 12h2"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          opacity="0.85"
+        />
+      </svg>
+    );
+  }
+
+  if (name === "design") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" className={common} fill="none">
+        <path
+          d="M12 3c4.4 0 8 3.1 8 7 0 2.5-1.5 4.6-3.8 5.9-.6.3-1.2.8-1.5 1.4l-.6 1.2H10l-.6-1.2c-.3-.6-.9-1.1-1.5-1.4C5.5 14.6 4 12.5 4 10c0-3.9 3.6-7 8-7Z"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M10 21h4"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+        <path
+          d="M9.5 10.5 11 12l3.5-3.5"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          opacity="0.85"
+        />
+      </svg>
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={common} fill="none">
+      <path
+        d="M14.7 6.3 17.7 9.3 9 18H6v-3l8.7-8.7Z"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M13.3 7.7 16.3 10.7"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+      <path
+        d="M19 5c-.7.7-1.6 1.1-2.5 1.2-.3 0-.6.2-.8.4l-1 1"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        opacity="0.85"
+      />
+    </svg>
+  );
+}
 
 export function CentreLabs() {
   return (
@@ -42,28 +184,68 @@ export function CentreLabs() {
           </p>
         </div>
 
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {centres.map((centre) => (
-            <Card key={centre.title}>
-              <CardHeader>
-                <CardTitle className="text-base">{centre.title}</CardTitle>
-              </CardHeader>
-              <CardContent className="text-sm text-muted-foreground">
-                <ul className="list-inside list-disc space-y-1">
-                  {centre.features.map((feature) => (
-                    <li key={`${centre.title}-${feature}`}>{feature}</li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
-          ))}
+        <div className="mt-10 flex justify-center">
+          <ImageSwiper
+            className="mx-auto"
+            cardWidth="min(94vw, 820px)"
+            cardHeight="min(82vh, 600px)"
+            items={centres.map((centre) => (
+              <Card key={centre.title} className="relative h-full overflow-hidden">
+                <div className="pointer-events-none absolute inset-0 z-0">
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      backgroundImage: `url("${centre.imageUrl}")`,
+                      backgroundRepeat: "no-repeat",
+                      backgroundPosition: centre.imagePosition,
+                      backgroundSize: "cover",
+                      opacity: centre.imageOpacity,
+                      filter: "saturate(0.9) contrast(1.05)",
+                    }}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-background/35 to-background/65" />
+                </div>
+
+                <div className="relative z-10 flex h-full flex-col">
+                  <CardHeader className="p-8 pb-3">
+                    <CardTitle className="flex items-center gap-3 text-2xl font-semibold tracking-tight text-primary sm:text-3xl">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-border/60 bg-background/25 backdrop-blur">
+                        <CentreIcon name={centre.icon} />
+                      </span>
+                      <span>{centre.title}</span>
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex flex-1 flex-col gap-7 p-8 pt-0">
+                    <p className="max-w-[68ch] text-base font-semibold leading-relaxed text-muted-foreground sm:text-lg">
+                      {centre.description}
+                    </p>
+                    <div className="mt-auto grid grid-cols-2 gap-4 sm:grid-cols-2">
+                      {centre.features.map((feature) => (
+                        <div
+                          key={`${centre.title}-${feature}`}
+                          className="group flex min-h-14 items-center justify-start gap-3 rounded-2xl border border-border/60 bg-background/30 px-5 py-4 backdrop-blur transition-colors hover:bg-background/45"
+                        >
+                          <span className="h-2 w-2 rounded-full bg-primary/90" />
+                          <span className="text-sm font-semibold tracking-[0.12em] text-foreground/90">
+                            {feature}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </div>
+              </Card>
+            ))}
+          />
         </div>
 
-        <Card className="mt-10">
-          <CardHeader>
-            <CardTitle className="text-base">Ready to Start Your Journey?</CardTitle>
+        <Card className="mt-12">
+          <CardHeader className="p-8 pb-4">
+            <CardTitle className="text-xl font-semibold tracking-tight text-primary">
+              Ready to Start Your Journey?
+            </CardTitle>
           </CardHeader>
-          <CardContent className="flex flex-col gap-3 sm:flex-row">
+          <CardContent className="flex flex-col gap-3 p-8 pt-0 sm:flex-row">
             <Button variant="secondary" asChild>
               <a href="#contact">Book a Tour</a>
             </Button>

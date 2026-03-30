@@ -322,7 +322,7 @@ export default function BorderGlow({
         />
       </span>
 
-      <div className="relative z-[1] flex flex-col overflow-hidden">{children}</div>
+      <div className="relative z-[1] flex h-full flex-col overflow-hidden">{children}</div>
     </div>
   );
 }
