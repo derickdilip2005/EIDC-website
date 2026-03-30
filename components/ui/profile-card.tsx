@@ -32,6 +32,7 @@ if (typeof document !== "undefined" && !document.getElementById(KEYFRAMES_ID)) {
 
 export interface ProfileCardProps {
   avatarUrl?: string;
+  avatarScale?: number;
   iconUrl?: string;
   grainUrl?: string;
   innerGradient?: string;
@@ -65,6 +66,7 @@ interface TiltEngine {
 
 function ProfileCardComponent({
   avatarUrl = "<Placeholder for avatar URL>",
+  avatarScale = 1,
   iconUrl = "<Placeholder for icon URL>",
   grainUrl = "<Placeholder for grain URL>",
   innerGradient,
@@ -523,7 +525,7 @@ function ProfileCardComponent({
                 style={{
                   transformOrigin: "50% 100%",
                   transform:
-                    "translateX(calc(-50% + (var(--pointer-from-left) - 0.5) * 6px)) translateZ(0) scaleY(calc(1 + (var(--pointer-from-top) - 0.5) * 0.02)) scaleX(calc(1 + (var(--pointer-from-left) - 0.5) * 0.01))",
+                    `translateX(calc(-50% + (var(--pointer-from-left) - 0.5) * 6px)) translateZ(0) scale(${avatarScale}) scaleY(calc(1 + (var(--pointer-from-top) - 0.5) * 0.02)) scaleX(calc(1 + (var(--pointer-from-left) - 0.5) * 0.01))`,
                   borderRadius: cardRadius,
                   backfaceVisibility: "hidden",
                 }}
@@ -616,40 +618,23 @@ function ProfileCardComponent({
                 pointerEvents: "none",
               }}
             >
-              <div className="absolute flex w-full flex-col" style={{ top: "3em", display: "flex", gridArea: "auto" }}>
+              <div className="absolute inset-x-0 top-10 flex flex-col items-center px-4">
                 <h3
-                  className="m-0 font-semibold"
+                  className="m-0 max-w-[92%] text-center font-semibold leading-tight tracking-tight text-white/90"
                   style={{
-                    fontSize: "min(5svh, 3em)",
-                    backgroundImage: "linear-gradient(to bottom, #fff, #ff6b6b)",
-                    backgroundSize: "1em 1.5em",
-                    WebkitTextFillColor: "transparent",
-                    backgroundClip: "text",
-                    WebkitBackgroundClip: "text",
-                    display: "block",
-                    gridArea: "auto",
-                    borderRadius: "0",
-                    pointerEvents: "auto",
+                    fontSize: "clamp(22px, 2.6vw, 36px)",
+                    textShadow: "0 10px 28px rgba(0, 0, 0, 0.65)",
+                    textWrap: "balance",
+                    pointerEvents: "none",
                   }}
                 >
                   {name}
                 </h3>
                 <p
-                  className="mx-auto w-min whitespace-nowrap font-semibold"
+                  className="mx-auto mt-1 max-w-[92%] text-center text-xs font-semibold uppercase tracking-[0.28em] text-white/60"
                   style={{
-                    position: "relative",
-                    top: "-12px",
-                    fontSize: "16px",
-                    margin: "0 auto",
-                    backgroundImage: "linear-gradient(to bottom, #fff, #ff4d6d)",
-                    backgroundSize: "1em 1.5em",
-                    WebkitTextFillColor: "transparent",
-                    backgroundClip: "text",
-                    WebkitBackgroundClip: "text",
-                    display: "block",
-                    gridArea: "auto",
-                    borderRadius: "0",
-                    pointerEvents: "auto",
+                    textShadow: "0 10px 26px rgba(0, 0, 0, 0.6)",
+                    pointerEvents: "none",
                   }}
                 >
                   {title}
