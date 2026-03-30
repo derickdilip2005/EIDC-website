@@ -6,6 +6,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { MenuToggleIcon } from "@/components/ui/menu-toggle-icon";
 import { useScroll } from "@/components/ui/use-scroll";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 const links = [
   { label: "About Us", href: "#about" },
@@ -43,11 +44,18 @@ export function Header() {
           { "md:px-2": scrolled },
         )}
       >
-        <a href="#home" className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-xs font-semibold text-primary-foreground">
-            EIDC
+        <a href="#home" className="flex items-center">
+          <span className="sr-only">EIDC REC</span>
+          <div className="relative h-8 w-[104px] overflow-hidden rounded-md sm:h-9 sm:w-[120px]">
+            <Image
+              src="/pics/EIDC%20LOGO-white.PNG"
+              alt="EIDC logo"
+              fill
+              sizes="(max-width: 640px) 120px, 120px"
+              priority
+              className="object-contain"
+            />
           </div>
-          <div className="hidden text-sm font-semibold sm:block">EIDC REC</div>
         </a>
 
         <div className="hidden items-center gap-2 md:flex">

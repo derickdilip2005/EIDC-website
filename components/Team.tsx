@@ -1,22 +1,31 @@
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import ProfileCard from "@/components/ui/profile-card";
 
 const teamMembers = [
   {
-    name: "Joel",
-    role: "PRESIDENT",
-    skills: ["Leadership", "Strategy", "Public Speaking"],
+    name: "Joel Sam O",
+    title: "PRESIDENT",
+    handle: "joezster",
+    avatarUrl: "/pics/joel.png",
+    linkedinUrl: "https://www.linkedin.com/in/joel-sam-284685286/",
+    emailUrl: "#",
   },
   {
-    name: "Manish",
-    role: "VICE PRESIDENT",
-    skills: ["Operations", "Team Management", "Event Planning"],
+    name: "Manish UJ",
+    title: "VICE PRESIDENT",
+    handle: "manishhh.x_",
+    avatarUrl: "/pics/manish.png",
+    linkedinUrl: "https://www.linkedin.com/in/manishuj16/",
+    emailUrl: "#",
   },
   {
-    name: "Jayden",
-    role: "CEO",
-    skills: ["Innovation", "Technology", "Business Development"],
+    name: "Jayden Vamin Dharmaraj",
+    title: "CEO",
+    handle: "jayden",
+    avatarUrl: "/pics/jayden.png",
+    linkedinUrl: "https://www.linkedin.com/in/jayden-vamin-dharmaraj-522911258/",
+    emailUrl: "#",
   },
 ] as const;
 
@@ -24,36 +33,33 @@ export function Team() {
   return (
     <section id="team" className="w-full scroll-mt-20">
       <div className="mx-auto w-full max-w-7xl px-4 py-20">
-        <div className="flex flex-col gap-3">
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            Our Team
-          </h2>
-          <p className="max-w-3xl text-base text-muted-foreground">
+        <div className="text-center">
+          <h2 className="text-3xl font-semibold tracking-wide text-primary">OUR TEAM</h2>
+          <div className="mx-auto mt-2 h-1 w-14 rounded-full bg-primary" />
+          <p className="mx-auto mt-3 max-w-3xl text-base text-muted-foreground">
             Meet the passionate individuals driving innovation and entrepreneurship.
           </p>
         </div>
 
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid justify-items-center gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {teamMembers.map((member) => (
-            <Card key={member.name} className="flex flex-col">
-              <CardHeader>
-                <div className="flex items-center justify-between gap-3">
-                  <CardTitle className="text-base">{member.name}</CardTitle>
-                  <Badge variant="secondary" className="border-primary text-primary">
-                    {member.role}
-                  </Badge>
-                </div>
-              </CardHeader>
-              <CardContent className="flex-1 space-y-3">
-                <div className="text-sm font-medium">Skills</div>
-                <div className="flex flex-wrap gap-2">
-                  {member.skills.map((skill) => (
-                    <Badge key={`${member.name}-${skill}`}>{skill}</Badge>
-                  ))}
-                </div>
-              </CardContent>
-              <CardFooter />
-            </Card>
+            <ProfileCard
+              key={member.name}
+              name={member.name}
+              title={member.title}
+              handle={member.handle}
+              avatarUrl={member.avatarUrl}
+              showUserInfo
+              enableTilt={true}
+              enableMobileTilt
+              behindGlowColor="rgba(255, 120, 120, 0.6)"
+              iconUrl="/assets/demo/logopattern.svg"
+              grainUrl="/assets/demo/grain.svg"
+              behindGlowEnabled
+              innerGradient="linear-gradient(145deg,#7a1f2a8c 0%,#ff8a8a44 100%)"
+              linkedinUrl={member.linkedinUrl}
+              emailUrl={member.emailUrl}
+            />
           ))}
         </div>
 

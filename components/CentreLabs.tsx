@@ -34,11 +34,10 @@ export function CentreLabs() {
   return (
     <section id="centre-labs" className="w-full scroll-mt-20">
       <div className="mx-auto w-full max-w-7xl px-4 py-20">
-        <div className="flex flex-col gap-3">
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            Centre and Labs
-          </h2>
-          <p className="max-w-3xl text-base text-muted-foreground">
+        <div className="text-center">
+          <h2 className="text-3xl font-semibold tracking-wide text-primary">CENTRE & LABS</h2>
+          <div className="mx-auto mt-2 h-1 w-14 rounded-full bg-primary" />
+          <p className="mx-auto mt-3 max-w-3xl text-base text-muted-foreground">
             State-of-the-art facilities designed to nurture innovation.
           </p>
         </div>
