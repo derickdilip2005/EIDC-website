@@ -1,10 +1,13 @@
 "use client";
 
 import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { LumaSpin } from "@/components/ui/luma-spin";
 
 const INTRO_SEEN_KEY = "eidc:introSeenSession";
+
+gsap.registerPlugin(ScrollTrigger);
 
 type IntroVideoGateProps = {
   children: ReactNode;
@@ -142,6 +145,62 @@ export function IntroVideoGate({
       if (!isEndingRef.current) document.body.style.overflow = prevOverflowRef.current;
     };
   }, [phase, srcResolved]);
+
+  useLayoutEffect(() => {
+    if (phase !== "idle") return;
+
+    const root = contentRef.current;
+    if (!root) return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      const targets = Array.from(root.querySelectorAll<HTMLElement>("section:not(#home), footer"));
+      gsap.set(targets, { clearProps: "all" });
+      return;
+    }
+
+    const ctx = gsap.context(() => {
+      const sections = Array.from(root.querySelectorAll<HTMLElement>("section:not(#home)"));
+      const footers = Array.from(root.querySelectorAll<HTMLElement>("footer"));
+
+      const targets: HTMLElement[] = [];
+      for (const section of sections) {
+        const container = section.querySelector<HTMLElement>(":scope > div");
+        targets.push(container ?? section);
+      }
+      targets.push(...footers);
+
+      for (const el of targets) {
+        gsap.fromTo(
+          el,
+          { autoAlpha: 0, y: 28 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.9,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 85%",
+              toggleActions: "play none none none",
+            },
+            onStart: () => {
+              gsap.set(el, { willChange: "transform,opacity" });
+            },
+            onComplete: () => {
+              gsap.set(el, { willChange: "auto" });
+            },
+          },
+        );
+      }
+    }, root);
+
+    requestAnimationFrame(() => ScrollTrigger.refresh());
+
+    return () => {
+      ctx.revert();
+    };
+  }, [phase]);
 
   return (
     <>
