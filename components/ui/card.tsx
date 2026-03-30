@@ -1,13 +1,25 @@
+"use client";
+
 import * as React from "react";
 
+import BorderGlow from "@/components/ui/border-glow";
 import { cn } from "@/lib/utils";
 
 function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div
+    <BorderGlow
+      edgeSensitivity={0}
+      glowColor="40 80 80"
+      backgroundColor="var(--card)"
+      borderRadius={35}
+      glowRadius={10}
+      glowIntensity={1.2}
+      coneSpread={25}
+      animated
+      colors={["#ff0000ff", "#ff0000ff", "#ff0000ff"]}
       data-slot="card"
       className={cn(
-        "rounded-lg border border-border bg-card text-card-foreground",
+        "rounded-lg bg-card text-card-foreground",
         className,
       )}
       {...props}

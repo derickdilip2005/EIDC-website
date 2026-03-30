@@ -7,7 +7,6 @@ import { Hero } from "@/components/Hero";
 import { Mission } from "@/components/Mission";
 import { Navbar } from "@/components/Navbar";
 import { Team } from "@/components/Team";
-import { Vision } from "@/components/Vision";
 
 export default function Home() {
   return (
@@ -17,7 +16,6 @@ export default function Home() {
         <Hero />
         <About />
         <Mission />
-        <Vision />
         <Events />
         <Team />
         <CentreLabs />

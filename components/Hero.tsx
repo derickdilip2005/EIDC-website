@@ -1,76 +1,139 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import Robot from "@/components/ui/robot";
-import { motion } from "framer-motion";
+import { gsap } from "gsap";
+import { useEffect, useRef } from "react";
+
+const WORDS = ["Innovators", "Builders", "Creators", "Founders"] as const;
 
 export function Hero() {
+  const rootRef = useRef<HTMLElement | null>(null);
+  const wordCurrentRef = useRef<HTMLSpanElement | null>(null);
+  const wordNextRef = useRef<HTMLSpanElement | null>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from(".hero-title", {
+        y: 80,
+        opacity: 0,
+        duration: 1.2,
+        ease: "power3.out",
+      });
+
+      gsap.from(".hero-subtitle", {
+        y: 40,
+        opacity: 0,
+        duration: 1,
+        delay: 0.5,
+        ease: "power2.out",
+      });
+
+      gsap.from(".hero-buttons", {
+        opacity: 0,
+        scale: 0.8,
+        duration: 0.6,
+        delay: 0.9,
+        ease: "back.out(1.7)",
+      });
+
+      gsap.to(".hero-content", {
+        y: -10,
+        repeat: -1,
+        yoyo: true,
+        duration: 4,
+        ease: "sine.inOut",
+      });
+
+      const currentEl = wordCurrentRef.current;
+      const nextEl = wordNextRef.current;
+      if (!currentEl || !nextEl) return;
+
+      let idx = 0;
+      currentEl.textContent = WORDS[idx];
+      nextEl.textContent = WORDS[(idx + 1) % WORDS.length];
+
+      gsap.set([currentEl, nextEl], { willChange: "transform,opacity" });
+      gsap.set(currentEl, { yPercent: 0, opacity: 1 });
+      gsap.set(nextEl, { yPercent: 110, opacity: 0 });
+
+      const tl = gsap.timeline({ repeat: -1, delay: 1.4, repeatDelay: 0.4 });
+      tl.to({}, { duration: 3.2 })
+        .to(
+          currentEl,
+          {
+            yPercent: -110,
+            opacity: 0,
+            duration: 0.7,
+            ease: "power2.inOut",
+          },
+          "swap",
+        )
+        .to(
+          nextEl,
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.7,
+            ease: "power2.inOut",
+          },
+          "swap",
+        )
+        .add(() => {
+          idx = (idx + 1) % WORDS.length;
+          currentEl.textContent = WORDS[idx];
+          nextEl.textContent = WORDS[(idx + 1) % WORDS.length];
+          gsap.set(currentEl, { yPercent: 0, opacity: 1 });
+          gsap.set(nextEl, { yPercent: 110, opacity: 0 });
+        });
+    }, rootRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
       id="home"
+      ref={rootRef}
       className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden text-center"
     >
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,0,0,0.15),transparent_60%)]" />
 
       <div className="relative mx-auto flex h-screen w-full max-w-7xl flex-col items-center justify-center overflow-hidden px-6">
-        <motion.div
-          initial="hidden"
-          animate="show"
-          variants={{
-            hidden: {},
-            show: {
-              transition: {
-                staggerChildren: 0.12,
-              },
-            },
-          }}
-          className="flex w-full flex-col items-center"
-        >
-          <motion.h1
-            variants={{
-              hidden: { opacity: 0, y: 40, scale: 0.98 },
-              show: { opacity: 1, y: 0, scale: 1 },
-            }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="text-5xl font-bold leading-tight tracking-tight md:text-6xl lg:text-7xl xl:text-8xl"
-          >
-            Empowering{" "}
-            <span className="bg-gradient-to-r from-red-500 via-red-400 to-white bg-clip-text text-transparent">
-              Innovators
+        <div className="hero-content flex w-full flex-col items-center">
+          <h1 className="hero-title text-5xl font-bold leading-tight tracking-tight [font-family:var(--font-orbitron)] md:text-6xl lg:text-7xl xl:text-8xl">
+            <span className="block w-full text-center">
+              <span className="inline-grid grid-cols-[auto_7.5ch] items-baseline gap-0 whitespace-nowrap">
+                <span>Empowering</span>
+                <span className="dynamic-word relative inline-block h-[1em] w-full overflow-hidden align-baseline text-center">
+                  <span
+                    ref={wordCurrentRef}
+                    className="gradient-flow block w-full bg-gradient-to-r from-red-500 via-red-400 to-white bg-clip-text text-transparent"
+                  >
+                    Innovators
+                  </span>
+                  <span
+                    ref={wordNextRef}
+                    className="gradient-flow absolute left-0 top-0 block w-full bg-gradient-to-r from-red-500 via-red-400 to-white bg-clip-text text-transparent"
+                  >
+                    Innovators
+                  </span>
+                </span>
+              </span>
             </span>
-            ,
-          </motion.h1>
-          <motion.h1
-            variants={{
-              hidden: { opacity: 0, y: 40, scale: 0.98 },
-              show: { opacity: 1, y: 0, scale: 1 },
-            }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="text-5xl font-bold leading-tight tracking-tight md:text-6xl lg:text-7xl xl:text-8xl"
-          >
-            Igniting{" "}
-            <span className="bg-gradient-to-r from-red-500 via-red-400 to-white bg-clip-text text-transparent">
-              Startups
+            <span className="block">
+              Igniting{" "}
+              <span className="gradient-flow bg-gradient-to-r from-red-500 via-red-400 to-white bg-clip-text text-transparent">
+                Startups
+              </span>
             </span>
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
-            className="mt-6 max-w-2xl text-lg text-gray-300 md:text-xl"
-          >
+          <p className="hero-subtitle mt-6 max-w-2xl text-lg text-gray-300 md:text-xl">
             We empower student entrepreneurs with mentorship and real-world exposure
             to build sustainable startups and drive impactful innovation.
-          </motion.p>
+          </p>
 
-          <div className="mt-8 w-full max-w-4xl">
-            <div className="h-[35vh] w-full md:h-[40vh]">
-              <Robot />
-            </div>
-          </div>
-
-          <div className="mt-10 flex justify-center gap-4">
+          <div className="hero-buttons mt-10 flex justify-center gap-4">
             <Button
               className="bg-red-500 transition hover:scale-105 hover:bg-red-600"
               asChild
@@ -85,10 +148,10 @@ export function Hero() {
               <a href="#events">Know More</a>
             </Button>
           </div>
-        </motion.div>
+        </div>
 
         <div className="pointer-events-none absolute inset-x-0 bottom-8 flex justify-center">
-          <div className="animate-bounce text-sm text-gray-400">↓ Scroll</div>
+          <div className="text-sm text-gray-400">↓ Scroll</div>
         </div>
       </div>
     </section>
