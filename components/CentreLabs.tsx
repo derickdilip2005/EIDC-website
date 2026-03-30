@@ -239,17 +239,40 @@ export function CentreLabs() {
           />
         </div>
 
-        <Card className="mt-12">
-          <CardHeader className="p-8 pb-4">
-            <CardTitle className="text-xl font-semibold tracking-tight text-primary">
-              Ready to Start Your Journey?
-            </CardTitle>
+        <Card className="relative mt-12 overflow-hidden border-border/60 bg-background/30">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,0,0,0.12),transparent_55%)]" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom,rgba(255,255,255,0.08),transparent_55%)]" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
+
+          <CardHeader className="relative items-center text-center">
+            <CardTitle className="text-2xl font-semibold tracking-tight">Ready to Start Your Journey?</CardTitle>
+            <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+              Apply to gain access to our incubation ecosystem
+            </p>
           </CardHeader>
-          <CardContent className="flex flex-col gap-3 p-8 pt-0 sm:flex-row">
-            <Button variant="secondary" asChild>
-              <a href="#contact">Book a Tour</a>
-            </Button>
-            <Button asChild>
+
+          <CardContent className="relative flex flex-col items-center gap-6 pb-8">
+            <div className="grid w-full max-w-4xl grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+              {[
+                "Mentorship",
+                "Incubation",
+                "Workspace",
+                "Funding",
+                "Community",
+              ].map((item) => (
+                <div
+                  key={item}
+                  className="group flex items-center justify-center gap-2 rounded-xl border border-border/60 bg-background/35 px-3 py-3 text-center backdrop-blur transition-colors hover:bg-background/50"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-primary/90" />
+                  <span className="text-xs font-semibold tracking-[0.18em] text-foreground/85">
+                    {item}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <Button asChild className="min-w-[220px]">
               <a href="#contact">Apply for Incubation</a>
             </Button>
           </CardContent>
