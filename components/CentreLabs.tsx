@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ImageSwiper } from "@/components/ui/image-swiper";
+import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 
 const centres = [
@@ -174,6 +175,7 @@ function CentreIcon({ name }: { name: (typeof centres)[number]["icon"] }) {
 }
 
 export function CentreLabs() {
+  const shouldReduceMotion = useReducedMotion();
   const [swiperSize, setSwiperSize] = useState<{ width: number; height: number }>({
     width: 820,
     height: 600,
@@ -204,7 +206,7 @@ export function CentreLabs() {
           </p>
         </div>
 
-        <div className="mt-10 flex justify-center">
+        <div className="relative mt-10 flex w-full justify-center">
           <ImageSwiper
             className="mx-auto"
             cardWidth={swiperSize.width}
@@ -257,6 +259,36 @@ export function CentreLabs() {
               </Card>
             ))}
           />
+          <div className="pointer-events-none absolute right-3 top-3 z-20 flex items-center gap-3 rounded-full border border-border/60 bg-background/35 px-4 py-2 backdrop-blur sm:right-6 sm:top-1/2 sm:-translate-y-1/2">
+            <motion.span
+              className="inline-flex"
+              animate={shouldReduceMotion ? undefined : { x: [0, -6, 0] }}
+              transition={
+                shouldReduceMotion
+                  ? undefined
+                  : {
+                      duration: 1.4,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }
+              }
+              aria-hidden="true"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                className="h-5 w-5 rotate-180 text-foreground/80"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M5 12h14" />
+                <path d="M13 6l6 6-6 6" />
+              </svg>
+            </motion.span>
+            <span className="text-xs font-semibold tracking-[0.18em] text-foreground/80">click &amp; drag</span>
+          </div>
         </div>
 
         <Card className="relative mt-12 overflow-hidden border-border/60 bg-background/30">
