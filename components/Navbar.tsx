@@ -1,5 +1,5 @@
-import { Header } from "@/components/ui/header-2";
+import { Navbar as NavbarUi } from "@/components/ui/navbar";
 
 export function Navbar() {
-  return <Header />;
+  return <NavbarUi />;
 }

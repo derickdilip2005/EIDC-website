@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { LumaSpin } from "@/components/ui/luma-spin";
+import { MorphingSquare } from "@/components/ui/morphing-square";
 import { gsap } from "gsap";
 import dynamic from "next/dynamic";
 import { useEffect, useRef } from "react";
@@ -12,7 +12,7 @@ const Spline = dynamic(() => import("@splinetool/react-spline").then((m) => m.de
   ssr: false,
   loading: () => (
     <div className="flex h-full w-full items-center justify-center">
-      <LumaSpin />
+      <MorphingSquare />
     </div>
   ),
 });

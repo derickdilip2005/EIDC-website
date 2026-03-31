@@ -3,7 +3,7 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { LumaSpin } from "@/components/ui/luma-spin";
+import { MorphingSquare } from "@/components/ui/morphing-square";
 
 const INTRO_SEEN_KEY = "eidc:introSeenSession";
 
@@ -204,7 +204,7 @@ export function IntroVideoGate({
       {phase !== "idle" && (
         <div ref={overlayRef} className="intro-overlay fixed inset-0 z-[9999] bg-black">
           <div ref={loaderRef} className="absolute inset-0 z-10 flex items-center justify-center">
-            <LumaSpin />
+            <MorphingSquare />
           </div>
           {(phase === "playing" || phase === "exiting") && (
             <video

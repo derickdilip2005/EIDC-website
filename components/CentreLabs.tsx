@@ -10,7 +10,7 @@ const centres = [
   {
     title: "Startup Incubation Centre",
     icon: "incubation",
-    imageUrl: "/pics/Startup%20Incubation%20Centre.png",
+    imageUrl: "/pics/CentreLabs/Startup%20Incubation%20Centre.png",
     imageOpacity: 1,
     imageFit: "cover",
     imagePosition: "center",
@@ -26,7 +26,7 @@ const centres = [
   {
     title: "Innovation Lab",
     icon: "innovation",
-    imageUrl: "/pics/Innovation%20Lab.png",
+    imageUrl: "/pics/CentreLabs/Innovation%20Lab.png",
     imageOpacity: 1,
     imageFit: "cover",
     imagePosition: "center",
@@ -37,7 +37,7 @@ const centres = [
   {
     title: "Design Thinking Space",
     icon: "design",
-    imageUrl: "/pics/design%20thinking%20space.jpg",
+    imageUrl: "/pics/CentreLabs/design%20thinking%20space.jpg",
     imageOpacity: 0.7,
     imageFit: "cover",
     imagePosition: "center",
@@ -53,7 +53,7 @@ const centres = [
   {
     title: "Maker Space",
     icon: "maker",
-    imageUrl: "/pics/maker%20space.jpg",
+    imageUrl: "/pics/CentreLabs/maker%20space.jpg",
     imageOpacity: 0.7,
     imageFit: "cover",
     imagePosition: "center",

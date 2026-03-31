@@ -16,7 +16,7 @@ const links = [
   { label: "Contact Us", href: "#contact" },
 ] as const;
 
-export function Header() {
+export function Navbar() {
   const [open, setOpen] = React.useState(false);
   const scrolled = useScroll(10);
 
@@ -48,7 +48,7 @@ export function Header() {
           <span className="sr-only">EIDC REC</span>
           <div className="relative h-8 w-[104px] overflow-hidden rounded-md sm:h-9 sm:w-[120px]">
             <Image
-              src="/pics/EIDC%20LOGO-white.PNG"
+              src="/pics/logo/EIDC%20LOGO-white.PNG"
               alt="EIDC logo"
               fill
               sizes="(max-width: 640px) 120px, 120px"
@@ -103,10 +103,10 @@ export function Header() {
               </a>
             ))}
           </div>
-          <div className="flex flex-col gap-2">
-          </div>
+          <div className="flex flex-col gap-2"></div>
         </div>
       </div>
     </header>
   );
 }
+
