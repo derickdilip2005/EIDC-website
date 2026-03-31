@@ -10,6 +10,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { MorphingSquare } from "@/components/ui/morphing-square";
+import { ImageSwiper } from "@/components/ui/image-swiper";
 
 const events = [
   {
@@ -245,6 +247,7 @@ function TypeIcon({ type }: { type: EventType }) {
 export function Events() {
   const [expanded, setExpanded] = React.useState(false);
   const visibleEvents = expanded ? events : events.slice(0, 3);
+  const [galleryEvent, setGalleryEvent] = React.useState<string | null>(null);
 
   return (
     <section id="events" className="w-full scroll-mt-20">
@@ -307,7 +310,10 @@ export function Events() {
               </CardContent>
 
               <CardFooter className="relative">
-                <Button className="w-full gap-2 bg-red-500 text-white hover:bg-red-600">
+                <Button
+                  className="w-full gap-2 bg-red-500 text-white hover:bg-red-600"
+                  onClick={() => setGalleryEvent(event.title)}
+                >
                   <GalleryIcon className="h-4 w-4" />
                   View Gallery
                 </Button>
@@ -328,7 +334,83 @@ export function Events() {
             </button>
           </div>
         ) : null}
+
+        {galleryEvent ? (
+          <GalleryModal title={galleryEvent} onClose={() => setGalleryEvent(null)} />
+        ) : null}
       </div>
     </section>
+  );
+}
+
+function GalleryModal({ title, onClose }: { title: string; onClose: () => void }) {
+  const [images, setImages] = React.useState<string[]>([]);
+  const [loading, setLoading] = React.useState(true);
+
+  React.useEffect(() => {
+    let cancelled = false;
+    const folder = `/pics/events/${encodeURIComponent(title)}`;
+    const tryExts = ["jpg", "jpeg", "png"];
+
+    const checkImage = (url: string) =>
+      new Promise<boolean>((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(true);
+        img.onerror = () => resolve(false);
+        img.src = url;
+      });
+
+    const run = async () => {
+      const found: string[] = [];
+      for (let i = 1; i <= 30; i++) {
+        let ok = false;
+        for (const ext of tryExts) {
+          const url = `${folder}/${i}.${ext}`;
+          const exists = await checkImage(url);
+          if (exists) {
+            found.push(url);
+            ok = true;
+            break;
+          }
+        }
+        if (!ok) {
+          // continue scanning in case numbering is non-contiguous
+        }
+      }
+      if (!cancelled) {
+        setImages(found);
+        setLoading(false);
+      }
+    };
+    run();
+    return () => {
+      cancelled = true;
+    };
+  }, [title]);
+
+  return (
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 backdrop-blur-sm">
+      <div className="mx-4 w-full max-w-5xl rounded-xl border border-border/60 bg-background/95 p-4 shadow-xl">
+        <div className="flex items-center justify-between gap-3 border-b border-border/60 px-2 py-3">
+          <div className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-primary/90" />
+            <div className="text-sm font-semibold tracking-wide text-primary">{title} Gallery</div>
+          </div>
+          <Button variant="outline" size="sm" onClick={onClose}>
+            Close
+          </Button>
+        </div>
+
+        <div className="grid place-items-center p-4">
+          {loading ? (
+            <MorphingSquare message="Loading gallery..." />
+          ) : images.length === 0 ? (
+            <div className="text-sm text-muted-foreground">No images found in this gallery.</div>
+          ) : (
+            <ImageSwiper images={images.join(",")} cardWidth={320} cardHeight={420} />
+          )}
+        </div>
+      </div>
+    </div>
   );
 }
