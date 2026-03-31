@@ -1,6 +1,7 @@
  "use client";
 
 import * as React from "react";
+import { createPortal } from "react-dom";
 
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
@@ -10,13 +11,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { MorphingSquare } from "@/components/ui/morphing-square";
-import { ImageSwiper } from "@/components/ui/image-swiper";
+import Image from "next/image";
 
 const events = [
   {
     type: "Community",
     title: "EIDC Day",
+    gallerySlug: "eidc-day",
     description:
       "An interactive EIDC Day bringing members together to connect, collaborate, and learn about the club’s journey and vision.\nThrough discussions, Q&A, and team ideation activities, members explored event ideas and contributed to shaping future initiatives of the community.",
     date: "24.02.2026",
@@ -25,6 +26,7 @@ const events = [
   {
     type: "Workshop",
     title: "Startup 101",
+    gallerySlug: "startup-101",
     description:
       "A hands-on Design Thinking workshop by Mr. Praveen Thiyagarajan, introducing students to real-world startup thinking through problem identification, idea validation, and rapid prototyping.\nStudents collaborated to solve real problems within their college ecosystem, gaining practical experience in teamwork, decision-making, and entrepreneurial problem-solving.",
     date: "29.01.2026",
@@ -33,6 +35,7 @@ const events = [
   {
     type: "E-Conclave",
     title: "Beyond College",
+    gallerySlug: "beyond-college",
     description:
       "A dynamic session focused on preparing students for opportunities beyond academics through innovation, entrepreneurship, and real-world exposure.\nIndustry speakers Nissy, Sameer Z, and Devadarshini shared insights on career growth, startup experiences, and the importance of thinking beyond conventional paths.",
     date: "07.10.2025",
@@ -41,6 +44,7 @@ const events = [
   {
     type: "E-Conclave",
     title: "E-Conclave (Vol-1)",
+    gallerySlug: "e-conclave",
     description:
       "An interactive entrepreneurship conclave featuring Nithin Alexander and Alfred Joshua, sharing real-world insights from their journeys in community building, digital media, and startups.\nStudents explored topics like personal branding, startup validation, networking, and content-driven business growth through engaging discussions and Q&A.",
     date: "26.09.2025",
@@ -49,6 +53,7 @@ const events = [
   {
     type: "Investiture",
     title: "ENTRÈE’25",
+    gallerySlug: "entree-25",
     description:
       "The official investiture ceremony marking the induction of new members and the elevation of existing members into leadership roles for the academic year 2025–2026.\nAn inspiring address by the Head of MSME, Kanchipuram District highlighted entrepreneurship, MSME opportunities, and the importance of building a strong startup mindset.",
     date: "26.09.2025",
@@ -57,6 +62,70 @@ const events = [
 ] as const;
 
 type EventType = (typeof events)[number]["type"];
+type EventGallerySlug = (typeof events)[number]["gallerySlug"];
+
+const galleryImages: Record<EventGallerySlug, string[]> = {
+  "eidc-day": [
+    "/pics/events/eidc-day/IMG_5473.jpg",
+    "/pics/events/eidc-day/IMG_5497.jpg",
+    "/pics/events/eidc-day/IMG_5498.jpg",
+    "/pics/events/eidc-day/IMG_5532.jpg",
+    "/pics/events/eidc-day/IMG_5538.jpg",
+    "/pics/events/eidc-day/IMG_5542.jpg",
+    "/pics/events/eidc-day/IMG_5553.jpg",
+    "/pics/events/eidc-day/IMG_5555.jpg",
+    "/pics/events/eidc-day/IMG_5558.jpg",
+    "/pics/events/eidc-day/IMG_5584.jpg",
+  ],
+  "startup-101": [
+    "/pics/events/startup-101/20260129_092419.jpg",
+    "/pics/events/startup-101/20260129_092422.jpg",
+    "/pics/events/startup-101/20260129_092546.jpg",
+    "/pics/events/startup-101/20260129_092621.jpg",
+    "/pics/events/startup-101/20260129_092626.jpg",
+    "/pics/events/startup-101/20260129_092632.jpg",
+    "/pics/events/startup-101/20260129_092657.jpg",
+    "/pics/events/startup-101/20260129_092730.jpg",
+    "/pics/events/startup-101/20260129_092831.jpg",
+    "/pics/events/startup-101/20260129_093239.jpg",
+  ],
+  "beyond-college": [
+    "/pics/events/beyond-college/IMG_7102.png",
+    "/pics/events/beyond-college/IMG_7108.png",
+    "/pics/events/beyond-college/IMG_7114.png",
+    "/pics/events/beyond-college/IMG_7118.png",
+    "/pics/events/beyond-college/IMG_7122.png",
+    "/pics/events/beyond-college/IMG_7135.png",
+    "/pics/events/beyond-college/IMG_7138.png",
+    "/pics/events/beyond-college/IMG_7150.png",
+    "/pics/events/beyond-college/IMG_7158.png",
+    "/pics/events/beyond-college/IMG_7178.png",
+  ],
+  "e-conclave": [
+    "/pics/events/e-conclave/DSC_0417.JPG",
+    "/pics/events/e-conclave/DSC_0423.JPG",
+    "/pics/events/e-conclave/DSC_0438.JPG",
+    "/pics/events/e-conclave/DSC_0448.JPG",
+    "/pics/events/e-conclave/DSC_0449.JPG",
+    "/pics/events/e-conclave/DSC_0450.JPG",
+    "/pics/events/e-conclave/DSC_0456.JPG",
+    "/pics/events/e-conclave/DSC_0457.JPG",
+    "/pics/events/e-conclave/DSC_0459.JPG",
+    "/pics/events/e-conclave/DSC_0460.JPG",
+  ],
+  "entree-25": [
+    "/pics/events/entree-25/1.png",
+    "/pics/events/entree-25/DSC_0161.JPG",
+    "/pics/events/entree-25/DSC_0162.JPG",
+    "/pics/events/entree-25/DSC_0164.JPG",
+    "/pics/events/entree-25/DSC_0166.JPG",
+    "/pics/events/entree-25/DSC_0172.JPG",
+    "/pics/events/entree-25/DSC_0176.JPG",
+    "/pics/events/entree-25/DSC_0183.JPG",
+    "/pics/events/entree-25/DSC_0186.JPG",
+    "/pics/events/entree-25/last.png",
+  ],
+};
 
 function CalendarIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -247,7 +316,10 @@ function TypeIcon({ type }: { type: EventType }) {
 export function Events() {
   const [expanded, setExpanded] = React.useState(false);
   const visibleEvents = expanded ? events : events.slice(0, 3);
-  const [galleryEvent, setGalleryEvent] = React.useState<string | null>(null);
+  const [galleryEvent, setGalleryEvent] = React.useState<{
+    title: string;
+    slug: EventGallerySlug;
+  } | null>(null);
 
   return (
     <section id="events" className="w-full scroll-mt-20">
@@ -312,7 +384,7 @@ export function Events() {
               <CardFooter className="relative">
                 <Button
                   className="w-full gap-2 bg-red-500 text-white hover:bg-red-600"
-                  onClick={() => setGalleryEvent(event.title)}
+                  onClick={() => setGalleryEvent({ title: event.title, slug: event.gallerySlug })}
                 >
                   <GalleryIcon className="h-4 w-4" />
                   View Gallery
@@ -336,81 +408,100 @@ export function Events() {
         ) : null}
 
         {galleryEvent ? (
-          <GalleryModal title={galleryEvent} onClose={() => setGalleryEvent(null)} />
+          <GalleryModal
+            title={galleryEvent.title}
+            slug={galleryEvent.slug}
+            onClose={() => setGalleryEvent(null)}
+          />
         ) : null}
       </div>
     </section>
   );
 }
 
-function GalleryModal({ title, onClose }: { title: string; onClose: () => void }) {
-  const [images, setImages] = React.useState<string[]>([]);
-  const [loading, setLoading] = React.useState(true);
+function GalleryModal({
+  title,
+  slug,
+  onClose,
+}: {
+  title: string;
+  slug: EventGallerySlug;
+  onClose: () => void;
+}) {
+  const supportedImages = React.useMemo(
+    () =>
+      (galleryImages[slug] ?? []).filter((src) => {
+        const lower = src.toLowerCase();
+        return !(lower.endsWith(".heic") || lower.endsWith(".heif"));
+      }),
+    [slug],
+  );
 
   React.useEffect(() => {
-    let cancelled = false;
-    const folder = `/pics/events/${encodeURIComponent(title)}`;
-    const tryExts = ["jpg", "jpeg", "png"];
-
-    const checkImage = (url: string) =>
-      new Promise<boolean>((resolve) => {
-        const img = new Image();
-        img.onload = () => resolve(true);
-        img.onerror = () => resolve(false);
-        img.src = url;
-      });
-
-    const run = async () => {
-      const found: string[] = [];
-      for (let i = 1; i <= 30; i++) {
-        let ok = false;
-        for (const ext of tryExts) {
-          const url = `${folder}/${i}.${ext}`;
-          const exists = await checkImage(url);
-          if (exists) {
-            found.push(url);
-            ok = true;
-            break;
-          }
-        }
-        if (!ok) {
-          // continue scanning in case numbering is non-contiguous
-        }
-      }
-      if (!cancelled) {
-        setImages(found);
-        setLoading(false);
-      }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
     };
-    run();
+    document.addEventListener("keydown", onKeyDown);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     return () => {
-      cancelled = true;
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = prevOverflow;
     };
-  }, [title]);
+  }, [onClose]);
 
-  return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 backdrop-blur-sm">
-      <div className="mx-4 w-full max-w-5xl rounded-xl border border-border/60 bg-background/95 p-4 shadow-xl">
-        <div className="flex items-center justify-between gap-3 border-b border-border/60 px-2 py-3">
-          <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-primary/90" />
-            <div className="text-sm font-semibold tracking-wide text-primary">{title} Gallery</div>
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[9999] flex items-start justify-center pt-24 bg-black/80 backdrop-blur-md"
+      onClick={onClose}
+    >
+      <div
+        className="flex h-[85vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-border/60 bg-background shadow-2xl"
+        onClick={(event) => event.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+      >
+
+        {/* HEADER */}
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border/60 bg-background px-6 py-4">
+          <div className="flex items-center gap-3">
+            <span className="h-2 w-2 rounded-full bg-primary" />
+            <span className="font-semibold text-primary">
+              {title} Gallery
+            </span>
+            <span className="text-sm text-muted-foreground">
+              {supportedImages.length} photos
+            </span>
           </div>
+
           <Button variant="outline" size="sm" onClick={onClose}>
-            Close
+            Exit
           </Button>
         </div>
 
-        <div className="grid place-items-center p-4">
-          {loading ? (
-            <MorphingSquare message="Loading gallery..." />
-          ) : images.length === 0 ? (
-            <div className="text-sm text-muted-foreground">No images found in this gallery.</div>
-          ) : (
-            <ImageSwiper images={images.join(",")} cardWidth={320} cardHeight={420} />
-          )}
+        {/* SCROLLABLE GALLERY */}
+        <div className="flex-1 overflow-y-auto p-6">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            {supportedImages.map((src) => (
+              <div
+                key={src}
+                className="group relative overflow-hidden rounded-xl border border-border/60"
+              >
+                <Image
+                  src={src}
+                  alt={`${title} photo`}
+                  width={800}
+                  height={600}
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  unoptimized
+                />
+              </div>
+            ))}
+          </div>
         </div>
+
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
