@@ -465,9 +465,8 @@ function ProfileCardComponent({
       )}
       <div ref={shellRef} className="relative z-[1] group">
         <section
-          className="relative grid overflow-hidden"
+          className="relative grid h-[80vh] h-[80svh] overflow-hidden"
           style={{
-            height: "80svh",
             maxHeight: "540px",
             aspectRatio: "0.718",
             borderRadius: cardRadius,
