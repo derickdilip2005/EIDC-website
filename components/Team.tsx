@@ -55,7 +55,7 @@ const teamMembers = [
   {
     name: "Derick Dilip",
     title: "PERIYA BHAI",
-    handle: "derick",
+    handle: "derick_2k5",
     avatarUrl: "/pics/team-members/test.png",
     avatarScale: 1.20,
     linkedinUrl: "https://www.linkedin.com/in/derick-dilip-17751b282/",
