@@ -136,9 +136,9 @@ export function Hero() {
 
       <div className="relative mx-auto flex h-screen w-full max-w-7xl flex-col items-center justify-center overflow-hidden px-6">
         <div className="hero-content flex w-full flex-col items-center">
-          <h1 className="hero-title text-5xl font-bold leading-tight tracking-tight [font-family:var(--font-orbitron)] md:text-6xl lg:text-7xl xl:text-8xl">
+          <h1 className="hero-title text-[clamp(2.25rem,9vw,3.5rem)] font-bold leading-[1.05] tracking-tight [font-family:var(--font-orbitron)] sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
             <span className="block w-full text-center">
-              <span className="inline-grid grid-cols-[auto_7.5ch] items-baseline gap-0 whitespace-nowrap">
+              <span className="inline-flex flex-col items-center gap-1 sm:inline-grid sm:grid-cols-[auto_7.5ch] sm:items-baseline sm:gap-0 sm:whitespace-nowrap">
                 <span>Empowering</span>
                 <span className="dynamic-word relative inline-block h-[1em] w-full overflow-hidden align-baseline text-center">
                   <span
