@@ -272,7 +272,7 @@ export function CentreLabs() {
               ))}
             </div>
 
-            <Button asChild className="min-w-[220px]">
+            <Button asChild className="w-full sm:w-auto">
               <a href="#contact">Apply for Incubation</a>
             </Button>
           </CardContent>

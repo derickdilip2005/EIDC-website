@@ -288,7 +288,7 @@ export function Contact() {
           <iframe
             title="Rajalakshmi Engineering College Map"
             src="https://www.google.com/maps?q=Rajalakshmi%20Engineering%20College%20Thandalam&output=embed"
-            className="h-[320px] w-full"
+            className="h-[clamp(240px,40vh,360px)] w-full"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />

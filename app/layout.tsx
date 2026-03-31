@@ -43,7 +43,7 @@ export default function RootLayout({
         <div className="pointer-events-none fixed inset-0 z-0">
           <Particles
             particleColors={["#ff0000"]}
-            particleCount={600}
+            particleCount={150}
             particleSpread={10}
             speed={0.1}
             particleBaseSize={100}

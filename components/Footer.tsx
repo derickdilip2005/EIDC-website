@@ -59,9 +59,9 @@ export function Footer() {
 
           <div className="space-y-3">
             <div className="text-sm font-semibold">Newsletter</div>
-            <div className="grid gap-3">
-              <Input placeholder="Email address" type="email" />
-              <Button variant="secondary" type="button">
+            <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
+              <Input placeholder="Email address" type="email" className="w-full" />
+              <Button variant="secondary" type="button" className="w-full sm:w-auto">
                 Subscribe
               </Button>
             </div>

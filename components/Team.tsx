@@ -112,7 +112,7 @@ export function Team() {
               ))}
             </div>
 
-            <Button asChild className="min-w-[220px]">
+            <Button asChild className="w-full sm:w-auto">
               <a href="#contact">Apply / Contact</a>
             </Button>
           </CardContent>
