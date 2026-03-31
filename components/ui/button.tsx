@@ -83,7 +83,7 @@ function AnimatedButtonContent({
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, children, ...props }, ref) => {
+  ({ className, variant, size, asChild = false, children, suppressHydrationWarning, ...props }, ref) => {
     const shouldAnimate = variant !== "link" && size !== "icon";
     const mergedClassName = cn(
       buttonVariants({ variant, size, className }),
@@ -101,6 +101,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {
           ...props,
           className: cn(mergedClassName, childProps.className),
+          suppressHydrationWarning: suppressHydrationWarning ?? true,
           children: shouldAnimate ? (
             <AnimatedButtonContent>{childProps.children}</AnimatedButtonContent>
           ) : (
@@ -111,7 +112,12 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     }
 
     return (
-      <button className={mergedClassName} ref={ref} {...props}>
+      <button
+        className={mergedClassName}
+        ref={ref}
+        suppressHydrationWarning={suppressHydrationWarning ?? true}
+        {...props}
+      >
         {shouldAnimate ? <AnimatedButtonContent>{children}</AnimatedButtonContent> : children}
       </button>
     );
