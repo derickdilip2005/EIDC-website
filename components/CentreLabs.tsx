@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ImageSwiper } from "@/components/ui/image-swiper";
+import { useEffect, useState } from "react";
 
 const centres = [
   {
@@ -173,6 +174,25 @@ function CentreIcon({ name }: { name: (typeof centres)[number]["icon"] }) {
 }
 
 export function CentreLabs() {
+  const [swiperSize, setSwiperSize] = useState<{ width: number; height: number }>({
+    width: 820,
+    height: 600,
+  });
+
+  useEffect(() => {
+    const compute = () => {
+      const vw = window.innerWidth || 0;
+      const vh = window.innerHeight || 0;
+      const width = Math.min(820, Math.max(320, Math.round(vw * 0.94)));
+      const height = Math.min(600, Math.max(360, Math.round(vh * 0.82)));
+      setSwiperSize({ width, height });
+    };
+
+    compute();
+    window.addEventListener("resize", compute);
+    return () => window.removeEventListener("resize", compute);
+  }, []);
+
   return (
     <section id="centre-labs" className="w-full scroll-mt-20">
       <div className="mx-auto w-full max-w-7xl px-4 py-20">
@@ -187,8 +207,8 @@ export function CentreLabs() {
         <div className="mt-10 flex justify-center">
           <ImageSwiper
             className="mx-auto"
-            cardWidth="min(94vw, 820px)"
-            cardHeight="min(82vh, 600px)"
+            cardWidth={swiperSize.width}
+            cardHeight={swiperSize.height}
             items={centres.map((centre) => (
               <Card key={centre.title} className="relative h-full overflow-hidden">
                 <div className="pointer-events-none absolute inset-0 z-0">
