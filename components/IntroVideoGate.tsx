@@ -171,27 +171,24 @@ export function IntroVideoGate({
       targets.push(...footers);
 
       for (const el of targets) {
-        gsap.fromTo(
-          el,
-          { autoAlpha: 0, y: 28 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.9,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: el,
-              start: "top 85%",
-              toggleActions: "play none none none",
-            },
-            onStart: () => {
-              gsap.set(el, { willChange: "transform,opacity" });
-            },
-            onComplete: () => {
-              gsap.set(el, { willChange: "auto" });
-            },
+        gsap.from(el, {
+          autoAlpha: 0,
+          y: 28,
+          duration: 0.9,
+          ease: "power3.out",
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: el,
+            start: "top 85%",
+            toggleActions: "play none none none",
           },
-        );
+          onStart: () => {
+            gsap.set(el, { willChange: "transform,opacity" });
+          },
+          onComplete: () => {
+            gsap.set(el, { willChange: "auto" });
+          },
+        });
       }
     }, root);
 
