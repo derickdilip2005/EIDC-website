@@ -37,7 +37,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body
-        className={`${spaceGrotesk.className} min-h-full flex flex-col bg-background text-foreground`}
+        className={`${spaceGrotesk.className} relative min-h-full flex flex-col bg-background text-foreground`}
         suppressHydrationWarning
       >
         <div className="pointer-events-none fixed inset-0 z-0">
