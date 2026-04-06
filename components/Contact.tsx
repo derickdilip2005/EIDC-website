@@ -1,8 +1,14 @@
+"use client";
+
+import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FluidDropdown } from "@/components/ui/fluid-dropdown";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+
+// Replace with your Google Apps Script Web App URL
+const SCRIPT_URL = process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL || "";
 
 function ContactIcon({
   name,
@@ -115,8 +121,57 @@ function ContactIcon({
 }
 
 export function Contact() {
+  const formRef = React.useRef<HTMLFormElement>(null);
+  const [isSubmitting, setIsSubmitting] = React.useState(false);
+  const [isSuccess, setIsSuccess] = React.useState(false);
+  const [error, setError] = React.useState<string | null>(null);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setError(null);
+    setIsSuccess(false);
+
+    if (!formRef.current) return;
+
+    const formData = new FormData(formRef.current);
+    const data = {
+      name: formData.get("name"),
+      email: formData.get("email"),
+      subject: formData.get("subject"),
+      message: formData.get("message"),
+      timestamp: new Date().toISOString(),
+    };
+
+    if (!SCRIPT_URL) {
+      setError("Google Script URL is not configured. Please add NEXT_PUBLIC_GOOGLE_SCRIPT_URL to your .env file.");
+      setIsSubmitting(false);
+      return;
+    }
+
+    try {
+      // Using 'no-cors' mode as requested for Google Apps Script
+      // Note: 'no-cors' means headers like 'Content-Type' will be ignored by the browser
+      // and defaulted to 'text/plain'. Google Apps Script's e.postData.contents will still receive the JSON string.
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        credentials: "omit", // Ensure no cookies are sent for cross-origin
+        body: JSON.stringify(data),
+      });
+
+      setIsSuccess(true);
+      formRef.current.reset();
+    } catch (err) {
+      console.error("Submission error:", err);
+      setError("Something went wrong. Please try again later.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
-    <section id="contact" className="w-full scroll-mt-20">
+    <section id="contact" className="relative w-full scroll-mt-20">
       <div className="mx-auto w-full max-w-7xl px-4 py-20">
         <div className="text-center">
           <h2 className="text-3xl font-semibold tracking-wide text-primary">GET IN TOUCH</h2>
@@ -222,12 +277,12 @@ export function Contact() {
               </CardTitle>
             </CardHeader>
             <CardContent className="relative flex h-full flex-col pb-8">
-              <form className="grid flex-1 gap-5">
+              <form ref={formRef} className="grid flex-1 gap-5" onSubmit={handleSubmit}>
                 <div className="grid gap-2">
                   <label className="text-sm font-semibold text-foreground" htmlFor="name">
                     Name
                   </label>
-                  <Input id="name" name="name" placeholder="Your name" className="h-11 text-base" />
+                  <Input id="name" name="name" placeholder="Your name" className="h-11 text-base" required />
                 </div>
 
                 <div className="grid gap-2">
@@ -240,6 +295,7 @@ export function Contact() {
                     type="email"
                     placeholder="you@example.com"
                     className="h-11 text-base"
+                    required
                   />
                 </div>
 
@@ -271,12 +327,25 @@ export function Contact() {
                     name="message"
                     placeholder="Write your message..."
                     className="min-h-32 text-base"
+                    required
                   />
                 </div>
 
+                {isSuccess && (
+                  <p className="text-sm font-medium text-green-500">
+                    Thank you! Your message has been sent successfully.
+                  </p>
+                )}
+
+                {error && (
+                  <p className="text-sm font-medium text-red-500">
+                    {error}
+                  </p>
+                )}
+
                 <div className="mt-auto flex">
-                  <Button type="button" className="w-full">
-                    Send Message
+                  <Button type="submit" className="w-full" disabled={isSubmitting}>
+                    {isSubmitting ? "Sending..." : "Send Message"}
                   </Button>
                 </div>
               </form>
